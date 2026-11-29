@@ -1,0 +1,20 @@
+{
+  "source_archive": "ACML_Camera_ready_final (1).zip",
+  "source_archive_sha256": "d8faf0209fbb2f0b8334c990a6e94422dcbe8fc332823f483fb75e805851d73b",
+  "source_root": "UCDPA_ACML2026_CameraReady_Final",
+  "source_files": {
+    "main.tex": "57dcef6a7c7197b97e756fee7039c4eb1cac65d0824f0a84819ae4b16c5b66e3",
+    "main.pdf": "0bd0bc8cbb77f941e39bfce5cda27a41fc5004151579266cd5f374925c5e78b4",
+    "audit/REFERENCE_AUDIT.md": "e37c4a904b6c22c9d4534a94fcc95436ecd3c8534da39fb85f1d484752e3055a",
+    "figures/corruption_families.pdf": "e8f0a5779790ef06a566a6e7713bb4f6a2cecd7d5c6504a6448a8d79157bf772",
+    "figures/framework.pdf": "002be19170ee6d64e04ab3487f72c09538df165735482521224d2173150ba75a",
+    "figures/severity.pdf": "748737594652b7c3a0c985f398817e532a9b56c754635d0bc6090022706c0189"
+  },
+  "tables": "All 8 main.tex table environments; numbers preserved. No new experiments.",
+  "png_exports": {
+    "framework": "4000 px wide",
+    "severity": "2000 px wide",
+    "corruption_families": "2000 px wide"
+  },
+  "experimental_reproduction_performed": false
+}
