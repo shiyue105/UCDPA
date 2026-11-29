@@ -1,18 +1,10 @@
 # UCDPA
 
 ## Uncertainty-Calibrated Dual-Path Test-Time Adaptation
-
-**Yuehan Shi · Zhentong Ye · Yingda Yu · Guanchao Tong · Gaurav Gupta**  
-Wenzhou-Kean University · Kean University · Northwestern University  
-**ACML 2026 — camera-ready manuscript**
-
-[Paper](docs/UCDPA.pdf) · [Framework](#framework) · [Results](#results) · [Additional results](docs/ADDITIONAL_RESULTS.md) · [Reproducibility notes](docs/REPRODUCIBILITY.md) · [Citation](#citation)
-
+[Framework](#framework) · [Results](#results)
 **UCDPA adapts the learning objective to each test sample's reliability, balancing conservative entropy minimization with stronger pseudo-label supervision.**
 
 On ImageNet-C with ViT-B/16, the manuscript reports **69.20% mean top-1 accuracy**, **3.48% ECE**, and **85.22% error-detection AUROC**, compared with **66.13%**, **7.22%**, and **84.34%** for COME. The reported runtime overhead is **0.66%**.
-
-> **Scope of this package:** paper documentation, original figures, and paper-reported results. Experimental code, checkpoints, and raw prediction logs are not included. The source archive also records unresolved formula-to-result consistency questions; see the [reproducibility notes](docs/REPRODUCIBILITY.md). The tables below are not independently reproduced results.
 
 ## Overview
 
@@ -183,7 +175,7 @@ The manuscript reports **0.66% additional runtime** and approximately **1.6 MB a
 
 Machine-readable versions of **all eight manuscript tables** are included in [`results/`](results/).
 
-## Reported experimental settings
+## Experimental settings
 
 | Setting | Value |
 |---|---|
@@ -213,16 +205,3 @@ The strongest evidence is for **ViT-B/16 on ImageNet-C**. The reported experimen
 **Important source issue:** the archive's audit flags a mismatch between the written evidence transformation/default gate parameters and the reported routing weights in Table 4, as well as the attribution of the evidence mapping to COME. This package preserves the paper and figures rather than silently changing either formulas or results. Resolving these questions requires the actual implementation, configuration, and logs. See [reproducibility notes](docs/REPRODUCIBILITY.md) and the [original supplied audit](docs/SOURCE_AUDIT.md).
 
 An executable release requires the adaptation implementation, dependencies, checkpoints, and complete experiment configurations; these are not included in this documentation package.
-
-## Citation
-
-The entry below identifies the supplied camera-ready manuscript. It is not a verified final proceedings record.
-
-```bibtex
-@misc{shi2026ucdpa,
-  title  = {{UCDPA}: Uncertainty-Calibrated Dual-Path Test-Time Adaptation},
-  author = {Shi, Yuehan and Ye, Zhentong and Yu, Yingda and Tong, Guanchao and Gupta, Gaurav},
-  year   = {2026},
-  note   = {ACML 2026 camera-ready manuscript}
-}
-```
