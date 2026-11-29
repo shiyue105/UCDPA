@@ -1,8 +1,0 @@
-Method,Accuracy (%),Adaptation signal
-Source-only,57.26,None
-Tent,63.03,Softmax entropy
-EATA,62.84,Reliable entropy
-SAR,61.90,Sharpness-aware
-COME,66.13,Opinion entropy
-Tent+COME,63.22,Uniform hybrid
-UCDPA,69.20,Sample-wise routing

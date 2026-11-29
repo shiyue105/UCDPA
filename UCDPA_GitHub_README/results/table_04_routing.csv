@@ -1,4 +1,0 @@
-Prediction group,Mean gamma_i,Routed behavior
-Correct,0.7040,More pseudo-labeling
-Incorrect,0.2692,More conservative
-AUROC using gamma_i,,84.79%

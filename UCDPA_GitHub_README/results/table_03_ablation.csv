@@ -1,5 +1,0 @@
-Variant,Accuracy (%),Change
-Full UCDPA,69.20,0.00
-Fixed routing (gamma_i=0.5),68.93,-0.27
-No consistency term,69.21,+0.01
-No class balance,68.72,-0.48
