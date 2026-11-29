@@ -115,8 +115,6 @@ All values in this section are transcribed from the supplied manuscript. **pp** 
 
 UCDPA improves over COME by **3.07 pp** under this protocol.
 
-*Source: Table 1. `COME` denotes pure opinion-entropy minimization in this manuscript; `Tent+COME` denotes its fixed convex hybrid, not the official Tent–COME variant.*
-
 ### Calibration and error detection
 
 | Method | ECE (%) ↓ | MCE (%) ↓ | Predictive entropy | Mutual information | Error-detection AUROC (%) ↑ |
@@ -131,8 +129,6 @@ UCDPA improves over COME by **3.07 pp** under this protocol.
 
 **ECE** is expected calibration error; **MCE** is maximum calibration error. Error-detection AUROC evaluates separation of correct and incorrect predictions. Predictive entropy and mutual information are diagnostics without a universally preferred direction.
 
-*Source: Table 2. The source row labeled `Source` is displayed as `Source-only` here; all numeric values are unchanged.*
-
 ### Component ablations
 
 **Protocol:** 19 corruptions, five severity levels, and three seeds.
@@ -146,7 +142,6 @@ UCDPA improves over COME by **3.07 pp** under this protocol.
 
 The dynamic gate outperforms the fixed mixture in this comparison. Removing class balancing causes the largest decrease among these variants. Removing consistency regularization does not reduce accuracy, so it should not be presented as a principal accuracy driver. Component differences are not an additive explanation of the full 3.07-pp gain.
 
-*Source: Table 3.*
 
 ### Robustness by severity and corruption family
 
@@ -166,13 +161,6 @@ The dynamic gate outperforms the fixed mixture in this comparison. Removing clas
 | UCDPA | 294.84 | 391 |
 
 The manuscript reports **0.66% additional runtime** and approximately **1.6 MB additional peak GPU memory**. These are measurements for the reported run, not hardware-independent overhead guarantees.
-
-*Source: Section 4.5. The percentage is preserved as reported; see the [timing note](docs/REPRODUCIBILITY.md#runtime-percentage) for the arithmetic based on the displayed timings.*
-
-### Further analyses
-
-[Additional results](docs/ADDITIONAL_RESULTS.md) reproduce the routing-score diagnostics, loss-scale normalization ablation, severity-3 baseline comparison, hyperparameter sensitivity, and batch-size study. Their experimental scopes are stated separately.
-
 Machine-readable versions of **all eight manuscript tables** are included in [`results/`](results/).
 
 ## Experimental settings
@@ -195,13 +183,3 @@ Machine-readable versions of **all eight manuscript tables** are included in [`r
 | Target labels | Evaluation only |
 
 *Source: Sections 3–4.1. These reported settings do not replace an executable configuration. The supplied material does not specify all implementation details, including numeric class-weight clipping bounds.*
-
-## Limitations and reproducibility
-
-A prediction can be confident, evidentially certain, and still incorrect. The gate therefore does not guarantee correct pseudo-labels, convergence, or generalization. Batch-mean consistency does not guarantee sample-level calibration, and class-frequency safeguards do not establish robustness to arbitrary label shift.
-
-The strongest evidence is for **ViT-B/16 on ImageNet-C**. The reported experiments do not isolate the dual-signal gate's benefit over separately tuned confidence-only and certainty-only gates.
-
-**Important source issue:** the archive's audit flags a mismatch between the written evidence transformation/default gate parameters and the reported routing weights in Table 4, as well as the attribution of the evidence mapping to COME. This package preserves the paper and figures rather than silently changing either formulas or results. Resolving these questions requires the actual implementation, configuration, and logs. See [reproducibility notes](docs/REPRODUCIBILITY.md) and the [original supplied audit](docs/SOURCE_AUDIT.md).
-
-An executable release requires the adaptation implementation, dependencies, checkpoints, and complete experiment configurations; these are not included in this documentation package.
