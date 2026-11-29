@@ -26,21 +26,21 @@ The classifier head and all other backbone parameters remain frozen. Adaptation 
 
 *Figure 1. UCDPA framework. Click the image to view the vector PDF.*
 
-**Notation:** The framework figure labels the conservative hybrid loss as `L_come`, while the equations below denote it as `L_hyb`. This is the **Tent+COME hybrid objective**, not pure COME. The Dirichlet strength is the sum of its concentration parameters, \(S_i=\sum_k\alpha_{ik}\).
+**Notation:** The framework figure labels the conservative hybrid loss as `L_come`, while the equations below denote it as `L_hyb`. This is the **Tent+COME hybrid objective**, not pure COME. The Dirichlet strength is the sum of its concentration parameters, $S_i=\sum_k\alpha_{ik}$.
 
 ## Method
 
 ### 1. Confidence–certainty gate
 
-For each sample, softmax confidence is \(c_i=\max_k p_{ik}\). Evidential uncertainty is \(u_i=K/S_i\), and evidential certainty is \(1-u_i\).
+For each sample, softmax confidence is $c_i=\max_k p_{ik}$. Evidential uncertainty is $u_i=K/S_i$, and evidential certainty is $1-u_i$.
 
 A smooth sigmoid-product gate controls the pseudo-label weight:
 
-\[
+$$
 \gamma_i =
 \sigma\!\left(\frac{c_i-\tau_c}{T_c}\right)
 \sigma\!\left(\frac{1-u_i-\tau_u}{T_u}\right).
-\]
+$$
 
 The gate acts as a **soft logical AND**: both signals must be high for the sample to receive a large pseudo-label weight. Its inputs are detached when computing the routing weights. The routing weight increases with confidence and decreases with uncertainty, but these properties do not guarantee correct pseudo-labels.
 
@@ -48,23 +48,23 @@ The gate acts as a **soft logical AND**: both signals must be high for the sampl
 
 The conservative path combines softmax entropy and evidential opinion entropy:
 
-\[
+$$
 \mathcal L_{\mathrm{hyb},i}
 =(1-\lambda_{\mathrm{hyb}})H(p_i)
 +\lambda_{\mathrm{hyb}}H_{\mathrm{op}}(o_i).
-\]
+$$
 
 The pseudo-label path uses the model's top-1 prediction:
 
-\[
+$$
 y_i^\*=\arg\max_k p_{ik},
 \qquad
 \mathcal L_{\mathrm{pl},i}=-\log p_{i,y_i^\*}.
-\]
+$$
 
 Pseudo-label losses are rescaled to approximately match the conservative path's batch-mean loss magnitude:
 
-\[
+$$
 \widetilde{\mathcal L}_{\mathrm{pl},i}
 =
 \mathcal L_{\mathrm{pl},i}
@@ -73,7 +73,7 @@ Pseudo-label losses are rescaled to approximately match the conservative path's 
 }{
 \operatorname{sg}\!\left(\mathbb E_{\mathcal B}[\mathcal L_{\mathrm{pl}}]\right)+\epsilon
 }.
-\]
+$$
 
 Here, `sg` denotes stop-gradient. Loss-scale normalization does **not** imply equal gradient norms.
 
@@ -81,7 +81,7 @@ Here, `sg` denotes stop-gradient. Loss-scale normalization does **not** imply eq
 
 EMA class counts and bounded inverse-frequency weights limit self-reinforcing predicted-class imbalance. A consistency penalty reduces the difference between batch-average confidence and evidential certainty:
 
-\[
+$$
 \mathcal L_{\mathrm{cal}}
 =
 \left|
@@ -89,11 +89,11 @@ EMA class counts and bounded inverse-frequency weights limit self-reinforcing pr
 -
 \mathbb E_{\mathcal B}[1-u_i]
 \right|.
-\]
+$$
 
 The final objective is
 
-\[
+$$
 \mathcal L
 =
 \frac{1}{B}\sum_{i\in\mathcal B}w_i^{\mathrm{cb}}
@@ -104,11 +104,10 @@ The final objective is
 \right]
 +
 \lambda_{\mathrm{cal}}\mathcal L_{\mathrm{cal}}.
-\]
+$$
 
 Only LayerNorm affine parameters are updated. The consistency term enforces aggregate agreement, not sample-wise calibration.
 
-For details about the evidence mapping and implementation consistency, see the [reproducibility notes](docs/REPRODUCIBILITY.md).
 
 ## Results
 
@@ -151,7 +150,7 @@ UCDPA improves over COME by **3.07 pp** under this protocol.
 | Variant | Accuracy (%) ↑ | Change vs. full UCDPA (pp) |
 |---|---:|---:|
 | Full UCDPA | 69.20 | 0.00 |
-| Fixed routing, \(\gamma_i=0.5\) | 68.93 | −0.27 |
+| Fixed routing, $\gamma_i=0.5$ | 68.93 | −0.27 |
 | No consistency term | 69.21 | +0.01 |
 | No class balance | 68.72 | −0.48 |
 
@@ -186,38 +185,13 @@ Machine-readable versions of **all eight paper tables** are included in [`result
 | Target benchmark | ImageNet-C; 19 evaluated corruptions; five severity levels |
 | Trainable parameters | LayerNorm scale and bias only |
 | Optimizer | Adam |
-| Learning rate | \(2\times10^{-4}\) |
+| Learning rate | $2\times10^{-4}$ |
 | Default batch size | 128 |
-| Confidence threshold \(\tau_c\) | 0.7 |
-| Certainty threshold \(\tau_u\) | 0.3 |
-| Temperatures \(T_c\), \(T_u\) | 0.1, 0.1 |
-| Hybrid coefficient \(\lambda_{\mathrm{hyb}}\) | 0.03 |
-| Consistency coefficient \(\lambda_{\mathrm{cal}}\) | 0.02 |
-| EMA coefficient \(\beta\) | 0.99 |
-| Loss-scale denominator stabilizer \(\epsilon\) | \(10^{-8}\) |
+| Confidence threshold $\tau_c$ | 0.7 |
+| Certainty threshold $\tau_u$ | 0.3 |
+| Temperatures $T_c$, $T_u$ | 0.1, 0.1 |
+| Hybrid coefficient $\lambda_{\mathrm{hyb}}$ | 0.03 |
+| Consistency coefficient $\lambda_{\mathrm{cal}}$ | 0.02 |
+| EMA coefficient $\beta$ | 0.99 |
+| Loss-scale denominator stabilizer $\epsilon$ | $10^{-8}$ |
 | Target labels | Evaluation only |
-
-These settings are reported in Sections 3–4.1. They do not replace an executable configuration. The paper does not specify all implementation details, including the numeric class-weight clipping bounds.
-
-## Limitations and reproducibility
-
-A prediction can be confident, evidentially certain, and still be incorrect. The gate therefore does not guarantee correct pseudo-labels, convergence, or generalization. Batch-mean consistency does not guarantee sample-level calibration, and class-frequency safeguards do not establish robustness to arbitrary label shift.
-
-The strongest evidence is for **ViT-B/16 on ImageNet-C**. The reported experiments do not isolate the dual-signal gate's benefit over separately tuned confidence-only and certainty-only gates.
-
-The accompanying audit identifies unresolved consistency questions between the written evidence transformation, default gate parameters, and the routing weights reported in Table 4. This package preserves the reported equations and results without silently reconciling them. Resolving these questions requires the implementation, configuration, and experiment logs. See the [reproducibility notes](docs/REPRODUCIBILITY.md) and the [source audit](docs/SOURCE_AUDIT.md).
-
-An executable release requires the adaptation implementation, dependencies, checkpoints, and complete experiment configurations. These are not included in this documentation package.
-
-## Citation
-
-The following entry identifies the camera-ready paper:
-
-```bibtex
-@misc{shi2026ucdpa,
-  title  = {{UCDPA}: Uncertainty-Calibrated Dual-Path Test-Time Adaptation},
-  author = {Shi, Yuehan and Ye, Zhentong and Yu, Yingda and Tong, Guanchao and Gupta, Gaurav},
-  year   = {2026},
-  note   = {ACML 2026 camera-ready paper}
-}
-```
